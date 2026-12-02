@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -27,7 +27,9 @@ import type { Development } from "@/lib/properties/types"
 // de la antigua página fija de Corrientes 65 (legacy/proyectos-hardcodeados/)
 // y muestra solo las secciones para las que GVAmax tiene datos.
 
-export const revalidate = 300
+// Se arma en cada visita con la caché de datos de GVAmax (5 min). Ver la nota en
+// app/propiedades/proyectos/page.tsx sobre por qué no se usa `revalidate`.
+export const dynamic = "force-dynamic"
 
 /** Mismo número que el botón flotante de WhatsApp (components/ui/whatsapp-button.tsx) */
 const BUNADER_WHATSAPP = "5493815726417"
@@ -102,7 +104,7 @@ export default async function DevelopmentPage({ params }: PageProps) {
                 {/* Hero */}
                 <section className="relative h-[400px] sm:h-[500px] md:h-[600px] bg-gradient-to-r from-gray-900 via-gray-800 to-black rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden mb-6 sm:mb-8 md:mb-12 shadow-2xl group">
                     <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-700">
-                        <Image
+                        <RemoteImage
                             src={cover}
                             alt={`${development.name} - Imagen principal`}
                             fill
@@ -212,7 +214,7 @@ export default async function DevelopmentPage({ params }: PageProps) {
                                     />
                                 </div>
                                 <div className="relative h-[250px] sm:h-[300px] md:h-[400px] bg-gradient-to-br from-gray-300 to-gray-500 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl animate-slide-in-right group order-1 lg:order-2">
-                                    <Image
+                                    <RemoteImage
                                         src={secondaryImage}
                                         alt={`${development.name} - Vista del proyecto`}
                                         fill
@@ -240,7 +242,7 @@ export default async function DevelopmentPage({ params }: PageProps) {
                                         rel="noopener noreferrer"
                                         className="relative block h-[200px] sm:h-[220px] md:h-[250px] bg-gradient-to-br from-gray-300 to-gray-500 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transform hover:scale-105 hover:-rotate-1 transition-all duration-500 group"
                                     >
-                                        <Image
+                                        <RemoteImage
                                             src={imagen.image}
                                             alt={`${development.name} - imagen ${i + 1}`}
                                             fill

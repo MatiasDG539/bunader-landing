@@ -9,8 +9,11 @@ export const metadata = {
     description: 'Descubre nuestros desarrollos inmobiliarios únicos, diseñados para el futuro. Proyectos en diferentes etapas de desarrollo.',
 }
 
-// Los emprendimientos salen de GVAmax: la página se regenera cada 5 minutos.
-export const revalidate = 300;
+// Los emprendimientos salen de GVAmax. La página se arma en cada visita y usa la
+// misma caché de datos (5 min, actions/gvamaxApi.ts) que la sección de la home.
+// No usar `revalidate` acá: sumaría una segunda caché de página encima y el
+// primer visitante después del vencimiento vería la versión vieja.
+export const dynamic = "force-dynamic";
 
 export default async function ProyectosPage() {
     const developments = await getDevelopments();
