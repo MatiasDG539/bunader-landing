@@ -164,6 +164,35 @@ estado de obra, nombre, descripción corta, dirección y botones.
 ![Mobile listado](capturas/27-demo-mobile-listado-desarrollos.jpg)
 ![Mobile ficha](capturas/28-demo-mobile-ficha-desarrollo.jpg)
 
+## Correcciones del 2/12/2026 (capturas del sitio en Vercel, datos reales)
+
+**1. La página de desarrollos aparecía vacía aunque la home mostraba el proyecto.**
+La página `/propiedades/proyectos` tenía una caché de página encima de la caché de
+datos; al vencer, el primer visitante veía la versión vieja. Ahora las páginas de
+desarrollos se arman en cada visita con la misma caché de datos (5 min) que la home.
+
+**2. Algunas fotos no cargaban (se veía el texto alternativo).**
+No era el formato: las fotos de GVAmax son JPEG válidos. La cuenta de Vercel había
+agotado la cuota mensual de optimización de imágenes y respondía
+`402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`. Ahora las fotos de GVAmax se cargan
+directo desde `gvamax.ar` (componente `components/ui/remote-image.tsx`), así que
+no consumen cuota y el navegador muestra cualquier formato que entregue GVAmax.
+Si una foto falla, se muestra el placeholder.
+
+### Listado de desarrollos con el emprendimiento real
+![Listado](capturas/31-real-listado-desarrollos.jpg)
+
+### Home: "Nuestros Desarrollos"
+![Home](capturas/32-real-home-seccion-desarrollos.jpg)
+
+### Página del emprendimiento
+![Hero](capturas/33-real-ficha-desarrollo-hero.jpg)
+![Datos](capturas/34-real-ficha-desarrollo-datos.jpg)
+![Galería](capturas/35-real-ficha-desarrollo-galeria.jpg)
+
+### Carrusel de alquileres: la segunda foto (la que fallaba) ahora carga
+![Carrusel](capturas/36-real-carrusel-alquiler-fotos-ok.jpg)
+
 ## Pendiente de definir con Bunader
 
 - **Cargar los emprendimientos en GVAmax** (Corrientes 65, Mate de Luna 2197 y los
