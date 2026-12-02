@@ -1,12 +1,13 @@
 "use client"
 
 import { useRef, useEffect, useState } from "react"
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { ChevronLeft, ChevronRight, Bed, Bath, Maximize, MapPin } from "lucide-react"
-import { getFeaturedProperties, Property } from "@/actions/tokkoApi"
+import { getFeaturedProperties } from "@/actions/gvamaxApi"
+import type { Property } from "@/lib/properties/types"
 
 export function FeaturedProperties() {
     const scrollContainerRef = useRef<HTMLDivElement>(null)
@@ -111,7 +112,7 @@ export function FeaturedProperties() {
                             className="min-w-[280px] sm:min-w-[320px] lg:min-w-[350px] max-w-[280px] sm:max-w-[320px] lg:max-w-[350px] border-0 overflow-hidden shadow-lg rounded-xl flex-shrink-0"
                         >
                             <div className="relative h-[200px] sm:h-[220px] lg:h-[250px] w-full">
-                                <Image 
+                                <RemoteImage 
                                     src={property.images?.[0]?.image || "/placeholder.svg"} 
                                     alt={property.title} 
                                     fill 
@@ -132,7 +133,7 @@ export function FeaturedProperties() {
                                 <div className="flex justify-between mb-4 sm:mb-6 text-sm sm:text-base">
                                     <div className="flex items-center">
                                         <Bed className="h-4 w-4 sm:h-5 sm:w-5 mr-1 text-gray-400" />
-                                        <span>{property.bedrooms || '-'} Hab</span>
+                                        <span>{property.bedrooms || '-'} Dor</span>
                                     </div>
                                     <div className="flex items-center">
                                         <Bath className="h-4 w-4 sm:h-5 sm:w-5 mr-1 text-gray-400" />
