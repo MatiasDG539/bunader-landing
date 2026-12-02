@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import Link from "next/link"
@@ -126,7 +126,7 @@ export function SalesSection() {
                                 <div className="relative w-full h-full">
                                     {property.images && property.images.length > 0 &&
                                         property.images.map((image, index) => (
-                                            <Image
+                                            <RemoteImage
                                                 key={index}
                                                 src={image.image || "/placeholder.svg"}
                                                 alt={`${property.title} - imagen ${index + 1}`}
@@ -137,7 +137,7 @@ export function SalesSection() {
                                         ))
                                     }
                                     {(!property.images || property.images.length === 0) && (
-                                        <Image
+                                        <RemoteImage
                                             src="/placeholder.svg"
                                             alt={property.title}
                                             fill

@@ -8,7 +8,7 @@ import { getRentProperties, getPropertyTypesForOperation } from '@/actions/gvama
 import type { Property } from '@/lib/properties/types';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import Image from 'next/image';
+import { RemoteImage } from '@/components/ui/remote-image'
 import { Bed, Bath, Maximize, MapPin, ChevronLeft, ChevronRight, Share2 } from 'lucide-react';
 import Link from 'next/link';
 import { PromoBanner } from '@/components/promoBanner';
@@ -284,7 +284,7 @@ export default function RentPage() {
                                                     onClick={() => window.location.href = `/propiedades/${property.id}`}
                                                 >
                                                     <div className="relative h-[250px] w-full">
-                                                        <Image
+                                                        <RemoteImage
                                                             src={currentImage}
                                                             alt={property.title}
                                                             fill

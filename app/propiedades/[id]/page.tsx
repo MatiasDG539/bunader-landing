@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { useParams } from "next/navigation"
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import Link from "next/link"
 import { ChevronLeft, ChevronRight, Bath, Grid3X3, MapPin, Home, Calendar, Building, Box, Share2, MessageCircle } from "lucide-react"
 import { SiteHeaderDark } from "@/components/ui/header-dark"
@@ -276,7 +276,7 @@ export default function PropertyPage() {
                         <div className="relative aspect-video w-full bg-white">
                             {property.images && property.images.length > 0 ? (
                                 <>
-                                    <Image
+                                    <RemoteImage
                                         src={property.images[activeImageIndex]?.image || "/placeholder.svg"}
                                         alt={`${property.title} - imagen ${activeImageIndex + 1}`}
                                         fill
@@ -329,7 +329,7 @@ export default function PropertyPage() {
                                     )}
                                 </>
                             ) : (
-                                <Image
+                                <RemoteImage
                                     src="/placeholder.svg"
                                     alt={property.title}
                                     fill
@@ -675,7 +675,7 @@ export default function PropertyPage() {
                                             <div className="flex items-center gap-3 mb-4">
                                                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-gray-200">
                                                     {producerPicture ? (
-                                                        <Image
+                                                        <RemoteImage
                                                             src={producerPicture}
                                                             alt={producerName}
                                                             fill
@@ -786,7 +786,7 @@ export default function PropertyPage() {
                             </svg>
                         </button>
                         
-                        <Image
+                        <RemoteImage
                             src={property.images[activeImageIndex]?.image || "/placeholder.svg"}
                             alt={`${property.title} - imagen ${activeImageIndex + 1}`}
                             fill

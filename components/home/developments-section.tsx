@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -92,7 +92,7 @@ export function DevelopmentsSection() {
                             className="min-w-[300px] sm:min-w-[350px] lg:min-w-[380px] max-w-[300px] sm:max-w-[350px] lg:max-w-[380px] border-0 overflow-hidden shadow-lg rounded-xl flex-shrink-0 flex flex-col"
                         >
                             <div className="relative h-[220px] sm:h-[250px] lg:h-[280px] w-full">
-                                <Image
+                                <RemoteImage
                                     src={development.images?.[0]?.image || "/placeholder.svg"}
                                     alt={development.name}
                                     fill

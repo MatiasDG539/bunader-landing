@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { RemoteImage } from "@/components/ui/remote-image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -90,7 +90,7 @@ function DevelopmentCard({ development }: { development: Development }) {
     return (
         <Card className="border-0 overflow-hidden shadow-lg rounded-xl flex flex-col">
             <div className="relative h-[280px] w-full">
-                <Image
+                <RemoteImage
                     src={cover}
                     alt={development.name}
                     fill
