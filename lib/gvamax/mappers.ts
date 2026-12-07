@@ -276,7 +276,21 @@ function sanitizeDescriptionHtml(raw: string): string {
         new RegExp(`&lt;\\s*(\\/?)\\s*(${ALLOWED_TAGS})\\s*\\/?\\s*&gt;`, 'gi'),
         (_, slash: string, tag: string) => (tag.toLowerCase() === 'br' ? '<br />' : `<${slash}${tag.toLowerCase()}>`)
     );
-    return restored.replace(/^(\s*<br \/>\s*)+|(\s*<br \/>\s*)+$/g, '').trim();
+    return trimLineBreaks(restored);
+}
+
+/**
+ * Quita los <br /> del principio y del final, en tiempo lineal.
+ * No usar un regex del tipo /(\s*<br \/>\s*)+$/: con descripciones que tienen
+ * muchos <br> separados por espacios hace backtracking exponencial y cuelga el
+ * servidor (pasó con la propiedad 10017).
+ */
+function trimLineBreaks(html: string): string {
+    const BR = '<br />';
+    let result = html.trim();
+    while (result.startsWith(BR)) result = result.slice(BR.length).trimStart();
+    while (result.endsWith(BR)) result = result.slice(0, -BR.length).trimEnd();
+    return result;
 }
 
 function descriptionToPlainText(raw: string): string {
