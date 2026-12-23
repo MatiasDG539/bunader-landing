@@ -11,9 +11,10 @@ import type { GvaEmprendimiento, GvaInmueble, GvaMedia, GvaUbicacion, NumLike } 
 
 /**
  * Si es true, solo se muestran en el sitio las propiedades con `publicada = "1"`.
- * Si la cuenta de Bunader no usa esa marca, cambiar a false.
+ * Desactivado (dic 2026): Bunader tiene propiedades disponibles con fotos y precio
+ * que no tienen esa marca en GVAmax, y deben verse en el sitio.
  */
-const ONLY_PUBLISHED = true;
+const ONLY_PUBLISHED = false;
 
 const PLACEHOLDER_IMAGE = '/placeholder.svg';
 
@@ -275,7 +276,21 @@ function sanitizeDescriptionHtml(raw: string): string {
         new RegExp(`&lt;\\s*(\\/?)\\s*(${ALLOWED_TAGS})\\s*\\/?\\s*&gt;`, 'gi'),
         (_, slash: string, tag: string) => (tag.toLowerCase() === 'br' ? '<br />' : `<${slash}${tag.toLowerCase()}>`)
     );
-    return restored.replace(/^(\s*<br \/>\s*)+|(\s*<br \/>\s*)+$/g, '').trim();
+    return trimLineBreaks(restored);
+}
+
+/**
+ * Quita los <br /> del principio y del final, en tiempo lineal.
+ * No usar un regex del tipo /(\s*<br \/>\s*)+$/: con descripciones que tienen
+ * muchos <br> separados por espacios hace backtracking exponencial y cuelga el
+ * servidor (pasó con la propiedad 10017).
+ */
+function trimLineBreaks(html: string): string {
+    const BR = '<br />';
+    let result = html.trim();
+    while (result.startsWith(BR)) result = result.slice(BR.length).trimStart();
+    while (result.endsWith(BR)) result = result.slice(0, -BR.length).trimEnd();
+    return result;
 }
 
 function descriptionToPlainText(raw: string): string {
@@ -320,7 +335,20 @@ const PROPERTY_TYPE_LABELS: Record<string, string> = {
     local: 'Local comercial',
 };
 
+/**
+ * Registros internos de GVAmax que no son una propiedad real, por ejemplo
+ * "Quiero vender mi propiedad" (canal de consulta): sin fotos y con precio simbólico.
+ */
+function isPlaceholderRecord(p: GvaInmueble): boolean {
+    const images = p.media?.images
+    const imageCount = Array.isArray(images) ? images.length : images ? Object.keys(images).length : 0
+    const hasPhotos = imageCount > 0 || Boolean(p.imagenPortada && /^https?:\/\//i.test(p.imagenPortada))
+    return !hasPhotos && parsePrice(p.precio) <= 1
+}
+
+/** Si la propiedad se muestra en el sitio. */
 export function isPublished(p: GvaInmueble): boolean {
+    if (isPlaceholderRecord(p)) return false;
     if (!ONLY_PUBLISHED || p.publicada === undefined || p.publicada === null) return true;
     return flag(p.publicada);
 }
